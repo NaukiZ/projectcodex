@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeVanguard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #121222;
+            --bg-darker: #1e1e2c;
+            --bg-card: #2a2a3a;
+            --text-primary: #fff;
+            --text-secondary: #aaa;
+            --accent-purple: #8a2be2;
+            --accent-pink: #ff6ec7;
+            --accent-green: #00ff9d;
+            --accent-orange: #ff7b00;
+            --accent-blue: #00d1ff;
+            --beginner: #00ff9d;
+            --newbie: #ffd700;
+            --learner: #00d1ff;
+            --apprentice: #8a2be2;
+            --junior: #ffa500;
+            --coder: #808080;
+            --pro: #ff0000;
+            --master: #ffd700;
+            --grandmaster: #9932cc;
+            --universal: #00ffff;
+            /* New RGB Glow and Neon Effects */
+            --rgb-glow: 0 0 15px rgba(138, 43, 226, 0.7), 0 0 30px rgba(0, 255, 157, 0.4);
+            --neon-purple: #8a2be2;
+            --neon-pink: #ff6ec7;
+            --neon-green: #00ff9d;
+            --neon-blue: #00d1ff;
+            --neon-orange: #ff7b00;
+        }
+
+        /* Video Background */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        /* Dark overlay for better contrast */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(18, 18, 34, 0.85);
+            z-index: -1;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 280px 1fr 300px;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+            padding: 20px;
+            height: 100vh;
+        }
+
+        header {
+            grid-column: 1 / 4;
+            text-align: center;
+            color: var(--accent-blue);
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 0 0 10px var(--accent-pink);
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header img {
+            max-width: 100%;
+            height: auto;
+            width: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RGB Glowing Edges & Neon Effects ===== */
+        .profile-card, .help-center-card, .start-game-card, .daily-streak-card, .settings-card, .achievements-card, .stat-item {
+            box-shadow: var(--rgb-glow);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .start-game-card {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header, h2, h3, .stat-number, .streak-counter {
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .start-game-card {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .profile-card, .help-center-card, .daily-streak-card, .settings-card, .achievements-card {
+            border: 1px solid;
+            border-image: linear-gradient(45deg, var(--neon-purple), var(--neon-green), var(--neon-blue)) 1;
+            border-image-slice: 1;
+        }
+
+        .help-button, .stat-item, .week-day {
+            transition: all 0.2s ease;
+        }
+
+        .help-button:hover, .stat-item:hover, .week-day:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-purple), var(--neon-blue));
+            border-radius: 10px;
+        }
+
+        .exp-bar {
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+
+        .slider:before {
+            background-color: var(--neon-green);
+        }
+
+        input:checked + .slider {
+            background-color: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* ===== End of RGB Glowing Edges & Neon Effects ===== */
+
+        .profile-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            color: var(--text-primary);
+            grid-column: 1;
+            grid-row: 2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: rgba(42, 42, 58, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .profile-pic-container {
+            position: relative;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .profile-pic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--accent-green);
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.1);
+        }
+
+        .profile-name {
+            font-size: 1.5em;
+            margin: 5px 0;
+        }
+
+        .profile-level {
+            color: var(--accent-green);
+            font-size: 0.9em;
+        }
+
+        .exp-bar-container {
+            background-color: #333;
+            border-radius: 10px;
+            height: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .exp-bar {
+            height: 100%;
+            width: 91%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .help-center-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            grid-column: 1;
+            grid-row: 3;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: rgba(42, 42, 58, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .help-center-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .help-center-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 15px;
+        }
+
+        .help-center-card p {
+            margin-bottom: 15px;
+        }
+
+        .main-content {
+            grid-column: 2;
+            grid-row: 2 / 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .start-game-card {
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .start-game-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .start-game-card h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .stats-card {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .stat-item {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 15px 25px;
+            text-align: center;
+            flex: 1;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: rgba(42, 42, 58, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-number {
+            font-size: 1.8em;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .daily-streak-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            grid-column: 3;
+            grid-row: 2 / 4;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: rgba(42, 42, 58, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .daily-streak-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .daily-streak-card h3 {
+            color: var(--accent-orange);
+            margin-bottom: 15px;
+        }
+
+        .streak-counter {
+            font-size: 3em;
+            color: var(--accent-orange);
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .weekly-streak {
+            margin: 20px 0;
+        }
+
+        .weekly-streak h4 {
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .week-days {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .week-day {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 0.8em;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .week-day:hover {
+            transform: scale(1.2);
+        }
+
+        .week-day.active {
+            background-color: var(--accent-green);
+        }
+
+        .week-day.today {
+            background-color: var(--accent-green);
+        }
+
+        .week-day.missed {
+            background-color: var(--accent-orange);
+        }
+
+        .streak-info {
+            margin-top: 20px;
+        }
+
+        .streak-info p {
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .settings-achievements {
+            grid-column: 1 / 4;
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        .settings-card, .achievements-card, .help-center-card {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            width: 48%;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            background-color: rgba(42, 42, 58, 0.7);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .settings-card:hover, .achievements-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .settings-card h3, .achievements-card h3, .help-center-card h3 {
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .achievement-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('cool.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .settings-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: transparent;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .settings-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 0 10px;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-green);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            color: var(--text-primary);
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: var(--text-secondary);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--accent-pink);
+        }
+
+        .help-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .help-button {
+            padding: 8px 16px;
+            border: 1px solid var(--accent-orange);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9em;
+            background: transparent;
+            color: var(--accent-orange);
+            transition: all 0.2s ease;
+        }
+
+        .help-button:hover {
+            background-color: var(--accent-orange);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        .help-button.yes {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .help-button.yes:hover {
+            background-color: var(--accent-green);
+        }
+
+        .help-button.no {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+        }
+
+        .help-button.no:hover {
+            background-color: var(--accent-orange);
+        }
+
+        /* Achievements Modal */
+        #achievements-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        #achievements-modal .modal-content {
+            background-color: rgba(42, 42, 58, 0.9);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 800px;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        #achievements-modal h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        #achievements-modal .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        #achievements-modal .close:hover {
+            color: #fff;
+        }
+
+        .achievements-list {
+            margin-top: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .tier {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .tier h3 {
+            color: var(--accent-blue);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .achievement-item {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            border-left: 5px solid var(--beginner);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .achievement-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .achievement-item.newbie {
+            border-left-color: var(--newbie);
+        }
+
+        .achievement-item.learner {
+            border-left-color: var(--learner);
+        }
+
+        .achievement-item.apprentice {
+            border-left-color: var(--apprentice);
+        }
+
+        .achievement-item.junior {
+            border-left-color: var(--junior);
+        }
+
+        .achievement-item.coder {
+            border-left-color: var(--coder);
+        }
+
+        .achievement-item.pro {
+            border-left-color: var(--pro);
+        }
+
+        .achievement-item.master {
+            border-left-color: var(--master);
+        }
+
+        .achievement-item.grandmaster {
+            border-left-color: var(--grandmaster);
+        }
+
+        .achievement-item.universal {
+            border-left-color: var(--universal);
+        }
+
+        .achievement-item.locked {
+            opacity: 0.7;
+        }
+
+        .achievement-icon-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('cool.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-icon-small:hover {
+            transform: scale(1.1);
+        }
+
+        .achievement-details {
+            flex: 1;
+            text-align: left;
+        }
+
+        .achievement-details h4 {
+            margin: 0;
+            font-size: 1.1em;
+            color: #fff;
+        }
+
+        .achievement-details p {
+            margin: 5px 0;
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .achievement-status {
+            margin-left: auto;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .achievement-item.locked .achievement-status {
+            color: var(--text-secondary);
+        }
+
+        #tier-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        #tier-modal .modal-content {
+            background-color: #2a2a3a;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 600px;
+            color: #fff;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #tier-modal h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #00d1ff;
+        }
+
+        #tier-modal p {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        #tier-modal .tier {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #tier-modal .tier h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #00ff9d;
+        }
+
+        #tier-modal .tier p {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+
+        #tier-modal .tier-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        #tier-modal .option {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #tier-modal .option:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #00ff9d;
+            transform: translateY(-2px);
+        }
+
+        #tier-modal .option h4 {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        #tier-modal .option p {
+            font-size: 11px;
+            color: #aaa;
+            margin-bottom: 3px;
+        }
+
+        #tier-modal .rank-up {
+            margin: 20px 0;
+            text-align: left;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #tier-modal .rank-up h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #00d1ff;
+        }
+
+        #tier-modal .rank-up p {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+
+        #tier-modal .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        #tier-modal #cancelTierBtn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            background-color: transparent;
+            color: #aaa;
+            border: 1px solid #aaa;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #tier-modal #cancelTierBtn:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        #tier-modal #startGameTierBtn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            background-color: #00ff9d;
+            color: #121222;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #tier-modal #startGameTierBtn:hover {
+            background-color: #00d1ff;
+        }
+
+        #tier-modal .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        #tier-modal .close:hover {
+            color: #fff;
+        }
+
+        #tier-modal .option.selected {
+            border-color: #00ff9d;
+            background-color: rgba(0, 255, 157, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <video autoplay muted loop id="bg-video">
+        <source src="lololo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="container">
+        <header>
+            <img src="fontbolt.png" alt="">
+        </header>
+        <div class="profile-card">
+            <div class="profile-pic-container">
+                <img id="profile-pic-img" class="profile-pic" src="" alt="Profile Picture" style="display: none;">
+                <div id="profile-pic-placeholder" class="profile-pic"></div>
+                <input type="file" id="profile-pic-upload" accept="image/*" style="display: none;">
+            </div>
+            <div class="profile-name" id="profile-name"></div>
+            <div class="profile-level" id="profile-level">Level 0</div>
+            <div>Current Rank: <span id="current-rank">Newcomer</span></div>
+            <div>Total EXP: <span id="exp-text">0 / 50</span></div>
+            <div class="exp-bar-container">
+                <div class="exp-bar" id="exp-bar"></div>
+            </div>
+            <div id="exp-needed">50 EXP needed for Newbie</div>
+            <button onclick="logout()" style="margin-top: 10px; padding: 5px 10px; background-color: var(--accent-orange); color: white; border: none; border-radius: 5px; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                Logout
+            </button>
+        </div>
+        <div class="help-center-card" onclick="openHelpModal()">
+            <h3>Help Center</h3>
+            <p>Click for coding help</p>
+        </div>
+        <div class="main-content">
+            <div class="start-game-card" onclick="startGame()">
+                <h2>START GAME</h2>
+                <p>Begin coding challenges</p>
+            </div>
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="stat-number" id="problems-solved">0</div>
+                    <div class="stat-label">Problems Solved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="time-coded">0h</div>
+                    <div class="stat-label">Time Coded</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="day-streak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                </div>
+            </div>
+        </div>
+        <div class="daily-streak-card">
+            <h3>Daily Streak</h3>
+            <div class="streak-counter" id="streak-counter">0</div>
+            <p>Days in a row!</p>
+            <div class="weekly-streak">
+                <h4>This Week</h4>
+                <div class="week-days">
+                    <div class="week-day">Mon</div>
+                    <div class="week-day">Tue</div>
+                    <div class="week-day">Wed</div>
+                    <div class="week-day">Thu</div>
+                    <div class="week-day">Fri</div>
+                    <div class="week-day">Sat</div>
+                    <div class="week-day">Sun</div>
+                </div>
+            </div>
+            <div class="streak-info">
+                <p>Longest Streak: <span id="longest-streak">0</span></p>
+               <p>Total Days: <span id="total-days">0</span></p>
+                <p>Completion Rate: <span>0%</span></p>
+            </div>
+        </div>
+        <div class="settings-achievements">
+            <div class="settings-card">
+                <div class="settings-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h3>Settings</h3>
+                <p>Customize your experience</p>
+                <div class="setting-item">
+                    <span>Music</span>
+                    <label class="switch">
+                        <input type="checkbox" id="musicToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+            <div class="achievements-card" onclick="openAchievementsModal()">
+                <div class="achievement-icon"></div>
+                <h3>Achievements</h3>
+                <p id="achievements-unlocked">0 unlocked</p>
+            </div>
+        </div>
+    </div>
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHelpModal()">&times;</span>
+            <h2>Help Center</h2>
+            <p>Would you like to visit W3Schools for coding help?</p>
+            <div class="help-buttons">
+                <button class="help-button yes" onclick="visitW3Schools()">Yes</button>
+                <button class="help-button no" onclick="closeHelpModal()">No</button>
+            </div>
+        </div>
+    </div>
+    <div id="achievements-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAchievementsModal()">&times;</span>
+            <h2>Your Achievements</h2>
+            <div id="achievements-list" class="achievements-list">
+            </div>
+        </div>
+    </div>
+    <div id="tier-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTierModal()">&times;</span>
+            <h2>Choose Your Starting Tier</h2>
+            <p>Select your skill level to begin your coding journey</p>
+            <div class="tier">
+                <h3>🌱 Beginner Tier</h3>
+                <p>Perfect for those starting their coding journey</p>
+                <div class="tier-options">
+                    <div class="option" onclick="selectTier('Newcomer', 0)">
+                        <h4>Newcomer</h4>
+                        <p>Very Easy</p>
+                        <p>0 EXP</p>
+                    </div>
+                    <div class="option" onclick="selectTier('Newbie', 50)">
+                        <h4>Newbie</h4>
+                        <p>Easy</p>
+                        <p>50 EXP</p>
+                    </div>
+                    <div class="option" onclick="selectTier('Learner', 100)">
+                        <h4>Learner</h4>
+                        <p>Easy–Medium</p>
+                        <p>100 EXP</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tier">
+                <h3>🔧 Intermediate Tier</h3>
+                <p>For developers with solid fundamentals</p>
+                <div class="tier-options">
+                    <div class="option" onclick="selectTier('Apprentice', 250)">
+                        <h4>Apprentice</h4>
+                        <p>Medium</p>
+                        <p>250 EXP</p>
+                    </div>
+                    <div class="option" onclick="selectTier('Junior', 350)">
+                        <h4>Junior</h4>
+                        <p>Medium–Hard</p>
+                        <p>350 EXP</p>
+                    </div>
+                    <div class="option" onclick="selectTier('Coder', 500)">
+                        <h4>Coder</h4>
+                        <p>Hard</p>
+                        <p>500 EXP</p>
+                    </div>
+                </div>
+            </div>
+            <div class="tier">
+                <h3>💎 Advanced Tier</h3>
+                <p>Challenge yourself with extreme problems</p>
+                <div class="tier-options">
+                    <div class="option" onclick="selectTier('Pro', 750)">
+                        <h4>Pro</h4>
+                        <p>Hard</p>
+                        <p>750 EXP</p>
+                    </div>
+                    <div class="option" onclick="selectTier('Master', 1600)">
+                        <h4>Master</h4>
+                        <p>Very Hard</p>
+                        <p>1600 EXP</p>
+                    </div>
+                    <div class="option" onclick="selectTier('Grandmaster', 2300)">
+                        <h4>Grandmaster</h4>
+                        <p>Extreme</p>
+                        <p>2300+ EXP</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rank-up">
+                <h3>Rank-Up Requirements</h3>
+                <p><strong>Level 1 - Beginner Tier:</strong> Newcomer → Newbie: 0-50 EXP, Newbie → Learner: 50-150 EXP</p>
+                <p><strong>Level 2 - Intermediate Tier:</strong> Learner → Apprentice: 150-300 EXP, Apprentice → Junior: 300-500 EXP, Junior → Coder: 500-750 EXP</p>
+                <p><strong>Level 3 - Advanced Tier:</strong> Coder → Pro: 750-1100 EXP, Pro → Master: 1100-1600 EXP, Master → Grandmaster: 1600-2300+ EXP</p>
+            </div>
+            <div class="buttons">
+                <button id="cancelTierBtn" onclick="closeTierModal()">Cancel</button>
+                <button id="startGameTierBtn" onclick="startGameWithTier()">Start Game</button>
+            </div>
+        </div>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="okokok.mp3" type="audio/mpeg">
+    </audio>
+    <script>
+    const rankingSystem = {
+        "Beginner Tier": {
+            "Newcomer": { difficulty: "Very Easy", exp_per_challenge: 5 },
+            "Newbie": { difficulty: "Easy", exp_per_challenge: 10 },
+            "Learner": { difficulty: "Easy–Medium", exp_per_challenge: 15 },
+        },
+        "Intermediate Tier": {
+            "Apprentice": { difficulty: "Medium", exp_per_challenge: 20 },
+            "Junior": { difficulty: "Medium–Hard", exp_per_challenge: 25 },
+            "Coder": { difficulty: "Hard", exp_per_challenge: 30 },
+        },
+        "Advanced Tier": {
+            "Pro": { difficulty: "Hard", exp_per_challenge: 35 },
+            "Master": { difficulty: "Very Hard", exp_per_challenge: 40 },
+            "Grandmaster": { difficulty: "Extreme", exp_per_challenge: 50 },
+        }
+    };
+    const rankUpRequirements = {
+        "Newcomer → Newbie": 50,
+        "Newbie → Learner": 150,
+        "Learner → Apprentice": 300,
+        "Apprentice → Junior": 500,
+        "Junior → Coder": 750,
+        "Coder → Pro": 1100,
+        "Pro → Master": 1600,
+        "Master → Grandmaster": 2300
+    };
+    const bonusExpSystem = {
+        "Perfect solve": 5,
+        "Fast solve": 3,
+        "Daily login bonus": 10,
+        "Streak bonus (more days played)": 10
+    };
+    let achievements = [
+        { id: 1, name: "First Steps", description: "Complete your first challenge.", tier: "beginner", class: "beginner", unlocked: false },
+        { id: 2, name: "Hello World!", description: "Finish 3 very-easy tasks.", tier: "beginner", class: "beginner", unlocked: false },
+        { id: 3, name: "Awakening Coder", description: "Reach 50 EXP.", tier: "beginner", class: "beginner", unlocked: false },
+        { id: 4, name: "Beginner Momentum", description: "Finish 5 easy tasks.", tier: "beginner", class: "newbie", unlocked: false },
+        { id: 5, name: "Syntax Survivor", description: "Solve a challenge without mistakes.", tier: "beginner", class: "newbie", unlocked: false },
+        { id: 6, name: "Upgraded!", description: "Hit 150 EXP.", tier: "beginner", class: "newbie", unlocked: false },
+        { id: 7, name: "Loop Learner", description: "Finish your first loop-based challenge.", tier: "beginner", class: "learner", unlocked: false },
+        { id: 8, name: "Rising Programmer", description: "Complete 10 challenges total.", tier: "beginner", class: "learner", unlocked: false },
+        { id: 9, name: "Level-Up Journey", description: "Reach 300 EXP.", tier: "beginner", class: "learner", unlocked: false },
+        { id: 10, name: "Logic Builder", description: "Finish 3 medium tasks.", tier: "intermediate", class: "apprentice", unlocked: false },
+        { id: 11, name: "Bug Buster (Bronze)", description: "Fix a given code snippet.", tier: "intermediate", class: "apprentice", unlocked: false },
+        { id: 12, name: "Consistency Hero", description: "Reach a 3-day streak.", tier: "intermediate", class: "apprentice", unlocked: false },
+        { id: 13, name: "Array Warrior", description: "Complete a challenge involving array operations.", tier: "intermediate", class: "junior", unlocked: false },
+        { id: 14, name: "Heat Level Rising", description: "Complete 5 intermediate tasks.", tier: "intermediate", class: "junior", unlocked: false },
+        { id: 15, name: "Coder On Fire", description: "Reach a 5-day streak.", tier: "intermediate", class: "junior", unlocked: false },
+        { id: 16, name: "Nested Knight", description: "Complete a nested loop challenge.", tier: "intermediate", class: "coder", unlocked: false },
+        { id: 17, name: "Bug Buster (Silver)", description: "Fix 3 medium–hard bug challenges.", tier: "intermediate", class: "coder", unlocked: false },
+        { id: 18, name: "Halfway Hero", description: "Reach 750 EXP.", tier: "intermediate", class: "coder", unlocked: false },
+        { id: 19, name: "Sharp Mind", description: "Solve a hard problem with no hints.", tier: "advanced", class: "pro", unlocked: false },
+        { id: 20, name: "Big Brain Moment", description: "Finish challenge with < 2 mistakes.", tier: "advanced", class: "pro", unlocked: false },
+        { id: 21, name: "Streak Machine", description: "Reach a 7-day streak.", tier: "advanced", class: "pro", unlocked: false },
+        { id: 22, name: "Optimization Lord", description: "Improve a given code challenge.", tier: "advanced", class: "master", unlocked: false },
+        { id: 23, name: "Bug Buster (Gold)", description: "Fix 5 hard-level bugs.", tier: "advanced", class: "master", unlocked: false },
+        { id: 24, name: "Mastery Begins", description: "Reach 1,600 EXP.", tier: "advanced", class: "master", unlocked: false },
+        { id: 25, name: "One With the Code", description: "Solve an extreme challenge.", tier: "advanced", class: "grandmaster", unlocked: false },
+        { id: 26, name: "Iron Streak", description: "Reach a 14-day streak.", tier: "advanced", class: "grandmaster", unlocked: false },
+        { id: 27, name: "Grandmaster of Logic", description: "Reach 2,300 EXP.", tier: "advanced", class: "grandmaster", unlocked: false },
+        { id: 28, name: "Perfect Execution", description: "Solve 3 challenges in a row without errors.", tier: "universal", class: "universal", unlocked: false },
+        { id: 29, name: "Speed Demon", description: "Finish a challenge under the time limit.", tier: "universal", class: "universal", unlocked: false },
+        { id: 30, name: "Big Combo", description: "Complete 5 challenges in one session.", tier: "universal", class: "universal", unlocked: false },
+        { id: 31, name: "Curious Mind", description: "View a tutorial / help page.", tier: "universal", class: "universal", unlocked: false },
+        { id: 32, name: "Explorer", description: "Try 3 different challenge categories.", tier: "universal", class: "universal", unlocked: false },
+        { id: 33, name: "Persistent Programmer", description: "Fail and retry a challenge 5 times.", tier: "universal", class: "universal", unlocked: false },
+        { id: 34, name: "Night Owl", description: "Complete a challenge between 12am–3am.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+        { id: 35, name: "Early Bird", description: "Complete a challenge between 5am–7am.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+        { id: 36, name: "Unstoppable", description: "Play 2+ hours straight.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+        { id: 37, name: "Keyboard Warrior", description: "Type more than 500 keystrokes on a challenge.", tier: "universal", class: "universal", unlocked: false, hidden: true },
+    ];
+    let selectedTier = null;
+    let selectedExp = 0;
+    function updateRank(exp) {
+        if (exp < 50) return "Newcomer";
+        else if (exp < 150) return "Newbie";
+        else if (exp < 300) return "Learner";
+        else if (exp < 500) return "Apprentice";
+        else if (exp < 750) return "Junior";
+        else if (exp < 1100) return "Coder";
+        else if (exp < 1600) return "Pro";
+        else if (exp < 2300) return "Master";
+        else return "Grandmaster";
+    }
+    function expNeededForNextRank(exp) {
+        const rank = updateRank(exp);
+        switch (rank) {
+            case "Newcomer": return 50 - exp;
+            case "Newbie": return 150 - exp;
+            case "Learner": return 300 - exp;
+            case "Apprentice": return 500 - exp;
+            case "Junior": return 750 - exp;
+            case "Coder": return 1100 - exp;
+            case "Pro": return 1600 - exp;
+            case "Master": return 2300 - exp;
+            default: return 0;
+        }
+    }
+    function applyBonusExp(user, bonusType) {
+        if (bonusType in bonusExpSystem) {
+            user.exp += bonusExpSystem[bonusType];
+        }
+        return user;
+    }
+    function countUnlockedAchievements() {
+        return achievements.filter(achievement => achievement.unlocked).length;
+    }
+    function checkAchievements(user) {
+        if (user.totalProblemsSolved >= 1) achievements[0].unlocked = true;
+        if (user.totalProblemsSolved >= 3) achievements[1].unlocked = true;
+        if (user.exp >= 50) achievements[2].unlocked = true;
+        if (user.totalProblemsSolved >= 5) achievements[3].unlocked = true;
+        if (user.exp >= 150) achievements[5].unlocked = true;
+        if (user.totalProblemsSolved >= 10) achievements[7].unlocked = true;
+        if (user.dailyStreak >= 3) achievements[11].unlocked = true;
+        if (user.totalProblemsSolved >= 5) achievements[13].unlocked = true;
+        if (user.dailyStreak >= 5) achievements[14].unlocked = true;
+        if (user.exp >= 750) achievements[17].unlocked = true;
+        if (user.dailyStreak >= 7) achievements[20].unlocked = true;
+        if (user.exp >= 1600) achievements[23].unlocked = true;
+        if (user.dailyStreak >= 14) achievements[25].unlocked = true;
+        if (user.exp >= 2300) achievements[26].unlocked = true;
+        if (user.totalProblemsSolved >= 5) achievements[29].unlocked = true;
+    }
+    function solveChallenge(difficulty, bonusTypes = []) {
+        const currentUser = localStorage.getItem("currentUser");
+        if (!currentUser) return;
+        let user = JSON.parse(localStorage.getItem(currentUser));
+        let expReward = 0;
+        for (const tier in rankingSystem) {
+            for (const [rank, details] of Object.entries(rankingSystem[tier])) {
+                if (details.difficulty === difficulty) {
+                    expReward = details.exp_per_challenge;
+                    break;
+                }
+            }
+        }
+        bonusTypes.forEach(bonus => {
+            if (bonus in bonusExpSystem) {
+                expReward += bonusExpSystem[bonus];
+            }
+        });
+        user.exp += expReward;
+        user.totalProblemsSolved = (user.totalProblemsSolved || 0) + 1;
+        user.rank = updateRank(user.exp);
+        checkAchievements(user);
+        localStorage.setItem(user.username, JSON.stringify(user));
+        localStorage.setItem(`${user.username}_achievements`, JSON.stringify(achievements));
+        updateUI(user);
+        alert(`Challenge solved! Gained ${expReward} EXP.`);
+    }
+    function updateDailyStreak(user) {
+        const today = new Date();
+        const todayStr = today.toDateString();
+        const lastLoginDate = localStorage.getItem(`${user.username}_lastLoginDate`);
+        let loginHistory = JSON.parse(localStorage.getItem(`${user.username}_loginHistory`)) || [];
+        if (lastLoginDate === todayStr) {
+            return user;
+        }
+        const yesterday = new Date(today);
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayStr = yesterday.toDateString();
+        if (lastLoginDate === yesterdayStr) {
+            user.dailyStreak += 1;
+        } else {
+            user.dailyStreak = 1;
+        }
+        if (user.dailyStreak > user.longestStreak) {
+            user.longestStreak = user.dailyStreak;
+        }
+        loginHistory.push(todayStr);
+        loginHistory = loginHistory.slice(-7);
+        localStorage.setItem(`${user.username}_loginHistory`, JSON.stringify(loginHistory));
+        localStorage.setItem(`${user.username}_lastLoginDate`, todayStr);
+        localStorage.setItem(user.username, JSON.stringify(user));
+        updateWeeklyStreakUI(user, loginHistory);
+        return user;
+    }
+    function updateWeeklyStreakUI(user, loginHistory) {
+        const weekDays = document.querySelectorAll('.week-day');
+        const today = new Date().getDay();
+        const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        weekDays.forEach(day => {
+            day.classList.remove('today', 'missed', 'active');
+        });
+        weekDays[today].classList.add('today');
+        for (let i = 0; i < 7; i++) {
+            const dayIndex = (today - i + 7) % 7;
+            const date = new Date();
+            date.setDate(date.getDate() - i);
+            const dateStr = date.toDateString();
+            if (loginHistory.includes(dateStr)) {
+                weekDays[dayIndex].classList.add('active');
+            } else if (i !== 0) {
+                weekDays[dayIndex].classList.add('missed');
+            }
+        }
+    }
+    function logout() {
+        localStorage.removeItem("currentUser");
+        window.location.href = "index.html";
+    }
+    function openHelpModal() {
+        const modal = document.getElementById("help-modal");
+        modal.style.display = "block";
+    }
+    function closeHelpModal() {
+        const modal = document.getElementById("help-modal");
+        modal.style.display = "none";
+    }
+    function visitW3Schools() {
+        window.open('https://www.w3schools.com', '_blank');
+        closeHelpModal();
+    }
+    function updateUI(user) {
+        document.getElementById("profile-name").textContent = user.username;
+        document.getElementById("profile-level").textContent = `Level ${Math.floor(user.exp / 50)}`;
+        document.getElementById("current-rank").textContent = user.rank;
+        document.getElementById("exp-text").textContent = `${user.exp} / ${rankUpRequirements[`${user.rank} → ${updateRank(user.exp + 1)}`] || 2300}`;
+        document.getElementById("exp-bar").style.width = `${(user.exp / (rankUpRequirements[`${user.rank} → ${updateRank(user.exp + 1)}`] || 2300)) * 100}%`;
+        document.getElementById("exp-needed").textContent = `${expNeededForNextRank(user.exp)} EXP needed for ${updateRank(user.exp + 1)}`;
+        document.getElementById("problems-solved").textContent = user.totalProblemsSolved || 0;
+        document.getElementById("time-coded").textContent = `${user.timeCoded || 0}h`;
+        document.getElementById("day-streak").textContent = user.dailyStreak || 0;
+        document.getElementById("streak-counter").textContent = user.dailyStreak || 0;
+        document.getElementById("longest-streak").textContent = user.longestStreak || 0;
+        document.getElementById("total-days").textContent = (user.dailyStreak || 0) + (user.longestStreak || 0);
+        const unlockedCount = countUnlockedAchievements();
+        document.getElementById("achievements-unlocked").textContent = `${unlockedCount} unlocked`;
+    }
+    function openAchievementsModal() {
+        const modal = document.getElementById("achievements-modal");
+        const list = document.getElementById("achievements-list");
+        list.innerHTML = `
+            <div class="tier">
+                <h3>🌱 Beginner Tier</h3>
+                ${renderAchievements("beginner")}
+            </div>
+            <div class="tier">
+                <h3>🔧 Intermediate Tier</h3>
+                ${renderAchievements("intermediate")}
+            </div>
+            <div class="tier">
+                <h3>🔥 Advanced Tier</h3>
+                ${renderAchievements("advanced")}
+            </div>
+            <div class="tier">
+                <h3>🎯 Universal Achievements</h3>
+                ${renderAchievements("universal")}
+            </div>
+        `;
+        modal.style.display = "block";
+    }
+    function renderAchievements(tier) {
+        return achievements
+            .filter(a => a.tier === tier && !a.hidden)
+            .map(achievement => `
+                <div class="achievement-item ${achievement.class} ${achievement.unlocked ? '' : 'locked'}">
+                    <div class="achievement-icon-small"></div>
+                    <div class="achievement-details">
+                        <h4>${achievement.name}</h4>
+                        <p>${achievement.description}</p>
+                    </div>
+                    <div class="achievement-status">${achievement.unlocked ? "Unlocked!" : "Locked"}</div>
+                </div>
+            `)
+            .join("");
+    }
+    function closeAchievementsModal() {
+        document.getElementById("achievements-modal").style.display = "none";
+    }
+    function handleProfilePicUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgBase64 = e.target.result;
+                const currentUser = localStorage.getItem("currentUser");
+                if (currentUser) {
+                    let user = JSON.parse(localStorage.getItem(currentUser));
+                    user.profilePic = imgBase64;
+                    localStorage.setItem(currentUser, JSON.stringify(user));
+                    document.getElementById("profile-pic-img").src = imgBase64;
+                    document.getElementById("profile-pic-img").style.display = "block";
+                    document.getElementById("profile-pic-placeholder").style.display = "none";
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+    function loadProfilePic() {
+        const currentUser = localStorage.getItem("currentUser");
+        if (currentUser) {
+            let user = JSON.parse(localStorage.getItem(currentUser));
+            if (user.profilePic) {
+                document.getElementById("profile-pic-img").src = user.profilePic;
+                document.getElementById("profile-pic-img").style.display = "block";
+                document.getElementById("profile-pic-placeholder").style.display = "none";
+            } else {
+                document.getElementById("profile-pic-img").style.display = "none";
+                document.getElementById("profile-pic-placeholder").style.display = "block";
+            }
+        }
+    }
+    function openTierModal() {
+        document.getElementById("tier-modal").style.display = "block";
+    }
+    function closeTierModal() {
+        document.getElementById("tier-modal").style.display = "none";
+    }
+    function selectTier(tier, exp) {
+        selectedTier = tier;
+        selectedExp = exp;
+        const options = document.querySelectorAll('#tier-modal .option');
+        options.forEach(option => {
+            option.classList.remove('selected');
+        });
+        event.currentTarget.classList.add('selected');
+    }
+    function startGameWithTier() {
+        if (!selectedTier) {
+            alert("Please select a tier!");
+            return;
+        }
+        const currentUser = localStorage.getItem("currentUser");
+        if (currentUser) {
+            let user = JSON.parse(localStorage.getItem(currentUser));
+            user.exp = selectedExp;
+            user.rank = selectedTier;
+            localStorage.setItem(currentUser, JSON.stringify(user));
+            updateUI(user);
+            closeTierModal();
+            setTimeout(() => {
+                window.location.href = "index3.html";
+            }, 500);
+        }
+    }
+    function startGame() {
+        const currentUser = localStorage.getItem("currentUser");
+        if (currentUser) {
+            let user = JSON.parse(localStorage.getItem(currentUser));
+            if (user.rank && user.rank !== "Newcomer") {
+                window.location.href = "index3.html";
+            } else {
+                openTierModal();
+            }
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        function toggleMusic() {
+            bgMusic.muted = !musicToggle.checked;
+        }
+        bgMusic.volume = 0.3;
+        bgMusic.play().catch(error => {
+            console.log("Autoplay prevented: ", error);
+            musicToggle.checked = false;
+            bgMusic.muted = true;
+        });
+        musicToggle.addEventListener('change', toggleMusic);
+        const currentUser = localStorage.getItem("currentUser");
+        if (currentUser) {
+            let user = JSON.parse(localStorage.getItem(currentUser));
+            const savedAchievements = localStorage.getItem(`${user.username}_achievements`);
+            if (savedAchievements) {
+                achievements = JSON.parse(savedAchievements);
+            }
+            checkAchievements(user);
+            user = updateDailyStreak(user);
+            const loginHistory = JSON.parse(localStorage.getItem(`${user.username}_loginHistory`)) || [];
+            updateWeeklyStreakUI(user, loginHistory);
+            updateUI(user);
+            loadProfilePic();
+        } else {
+            window.location.href = "index.html";
+        }
+        document.getElementById("profile-pic-img").addEventListener("click", function() {
+            document.getElementById("profile-pic-upload").click();
+        });
+        document.getElementById("profile-pic-placeholder").addEventListener("click", function() {
+            document.getElementById("profile-pic-upload").click();
+        });
+        document.getElementById("profile-pic-upload").addEventListener("change", handleProfilePicUpload);
+    });
+</script>
+</body>
+</html>
