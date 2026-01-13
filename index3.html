@@ -643,104 +643,294 @@
 
         // Sample challenges for each difficulty with hints
         const challenges = {
-            "Newcomer": [
-                {
-                    title: "Hello World",
-                    description: "Write a program that prints 'Hello, World!' to the console.",
-                    difficulty: "Very Easy",
-                    solution: 'console.log("Hello, World!");',
-                    codeTemplate: '// Write your code here\n',
-                    hint: "Use the `console.log()` function to print text to the console."
-                },
-                {
-                    title: "Add Two Numbers",
-                    description: "Write a function that adds two numbers and returns the result.",
-                    difficulty: "Very Easy",
-                    solution: 'function add(a, b) { return a + b; }',
-                    codeTemplate: 'function add(a, b) {\n    // Your code here\n}',
-                    hint: "Create a function called `add` that takes two parameters, `a` and `b`, and returns their sum."
-                }
-            ],
-            "Newbie": [
-                {
-                    title: "Even or Odd",
-                    description: "Write a function that checks if a number is even or odd.",
-                    difficulty: "Easy",
-                    solution: 'function isEven(num) { return num % 2 === 0; }',
-                    codeTemplate: 'function isEven(num) {\n    // Your code here\n}',
-                    hint: "Use the modulus operator `%` to check if a number is even or odd."
-                }
-            ],
-            "Learner": [
-                {
-                    title: "Sum of Array",
-                    description: "Write a function that calculates the sum of all elements in an array.",
-                    difficulty: "Easy-Medium",
-                    solution: 'function sumArray(arr) { return arr.reduce((a, b) => a + b, 0); }',
-                    codeTemplate: 'function sumArray(arr) {\n    // Your code here\n}',
-                    hint: "Use the `reduce` method to sum all elements in the array."
-                }
-            ],
-            "Apprentice": [
-                {
-                    title: "Reverse String",
-                    description: "Write a function that reverses a string.",
-                    difficulty: "Medium",
-                    solution: 'function reverseString(str) { return str.split("").reverse().join(""); }',
-                    codeTemplate: 'function reverseString(str) {\n    // Your code here\n}',
-                    hint: "Convert the string to an array, reverse it, and then join it back into a string."
-                }
-            ],
-            "Junior": [
-                {
-                    title: "FizzBuzz",
-                    description: "Write a function that prints numbers from 1 to 100. For multiples of 3, print 'Fizz'; for multiples of 5, print 'Buzz'; for multiples of both, print 'FizzBuzz'.",
-                    difficulty: "Medium-Hard",
-                    solution: 'function fizzBuzz() { for (let i = 1; i <= 100; i++) { if (i % 15 === 0) console.log("FizzBuzz"); else if (i % 3 === 0) console.log("Fizz"); else if (i % 5 === 0) console.log("Buzz"); else console.log(i); } }',
-                    codeTemplate: 'function fizzBuzz() {\n    // Your code here\n}',
-                    hint: "Use a `for` loop and check divisibility using the modulus operator `%`."
-                }
-            ],
-            "Coder": [
-                {
-                    title: "Factorial",
-                    description: "Write a function that calculates the factorial of a number.",
-                    difficulty: "Hard",
-                    solution: 'function factorial(n) { if (n === 0) return 1; return n * factorial(n - 1); }',
-                    codeTemplate: 'function factorial(n) {\n    // Your code here\n}',
-                    hint: "Use recursion to calculate the factorial."
-                }
-            ],
-            "Pro": [
-                {
-                    title: "Fibonacci Sequence",
-                    description: "Write a function that generates the first `n` numbers in the Fibonacci sequence.",
-                    difficulty: "Hard",
-                    solution: 'function fibonacci(n) { let a = 0, b = 1, result = []; for (let i = 0; i < n; i++) { result.push(a); [a, b] = [b, a + b]; } return result; }',
-                    codeTemplate: 'function fibonacci(n) {\n    // Your code here\n}',
-                    hint: "Use a loop to generate the sequence, and store each number in an array."
-                }
-            ],
-            "Master": [
-                {
-                    title: "Binary Search",
-                    description: "Write a function that performs binary search on a sorted array.",
-                    difficulty: "Very Hard",
-                    solution: 'function binarySearch(arr, target) { let left = 0, right = arr.length - 1; while (left <= right) { const mid = Math.floor((left + right) / 2); if (arr[mid] === target) return mid; if (arr[mid] < target) left = mid + 1; else right = mid - 1; } return -1; }',
-                    codeTemplate: 'function binarySearch(arr, target) {\n    // Your code here\n}',
-                    hint: "Use a `while` loop to repeatedly divide the search interval in half."
-                }
-            ],
-            "Grandmaster": [
-                {
-                    title: "Merge Sort",
-                    description: "Write a function that sorts an array using the merge sort algorithm.",
-                    difficulty: "Extreme",
-                    solution: 'function mergeSort(arr) { if (arr.length <= 1) return arr; const mid = Math.floor(arr.length / 2); const left = mergeSort(arr.slice(0, mid)); const right = mergeSort(arr.slice(mid)); return merge(left, right); } function merge(left, right) { let result = [], i = 0, j = 0; while (i < left.length && j < right.length) { if (left[i] < right[j]) result.push(left[i++]); else result.push(right[j++]); } return result.concat(left.slice(i)).concat(right.slice(j)); }',
-                    codeTemplate: 'function mergeSort(arr) {\n    // Your code here\n}',
-                    hint: "Divide the array into two halves, sort each half, and then merge them back together."
-                }
-            ]
+            "Newcomer": {
+                "HTML": [
+                    {
+                        title: "Hello World (HTML)",
+                        description: "Write an HTML file that displays 'Hello, World!' in the browser.",
+                        difficulty: "Very Easy",
+                        solution: '<!DOCTYPE html><html><body><h1>Hello, World!</h1></body></html>',
+                        codeTemplate: '<!DOCTYPE html>\n<html>\n<body>\n    <!-- Your code here -->\n</body>\n</html>',
+                        hint: "Use the `<h1>` tag to display 'Hello, World!' in the browser."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "Hello World (CSS)",
+                        description: "Style an HTML element to display 'Hello, World!' in blue color.",
+                        difficulty: "Very Easy",
+                        solution: 'h1 { color: blue; }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use the `color` property in CSS to change the text color."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Hello World (JavaScript)",
+                        description: "Write a program that prints 'Hello, World!' to the console.",
+                        difficulty: "Very Easy",
+                        solution: 'console.log("Hello, World!");',
+                        codeTemplate: '// Write your code here\n',
+                        hint: "Use the `console.log()` function to print text to the console."
+                    }
+                ]
+            },
+            "Newbie": {
+                "HTML": [
+                    {
+                        title: "Basic HTML Structure",
+                        description: "Create a basic HTML structure with `<head>` and `<body>` tags.",
+                        difficulty: "Easy",
+                        solution: '<!DOCTYPE html><html><head><title>Page Title</title></head><body><h1>My Heading</h1><p>My paragraph.</p></body></html>',
+                        codeTemplate: '<!DOCTYPE html>\n<html>\n<head>\n    <!-- Your code here -->\n</head>\n<body>\n    <!-- Your code here -->\n</body>\n</html>',
+                        hint: "Use `<head>` for metadata and `<body>` for visible content."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "Basic CSS Styling",
+                        description: "Style a paragraph to have a red color and 20px font size.",
+                        difficulty: "Easy",
+                        solution: 'p { color: red; font-size: 20px; }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use the `color` and `font-size` properties in CSS."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Even or Odd",
+                        description: "Write a function that checks if a number is even or odd.",
+                        difficulty: "Easy",
+                        solution: 'function isEven(num) { return num % 2 === 0; }',
+                        codeTemplate: 'function isEven(num) {\n    // Your code here\n}',
+                        hint: "Use the modulus operator `%` to check if a number is even or odd."
+                    }
+                ]
+            },
+            "Learner": {
+                "HTML": [
+                    {
+                        title: "HTML List",
+                        description: "Create an ordered list with 3 items.",
+                        difficulty: "Easy-Medium",
+                        solution: '<ol><li>First</li><li>Second</li><li>Third</li></ol>',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use the `<ol>` and `<li>` tags."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Box Model",
+                        description: "Style a div with a border, padding, and margin.",
+                        difficulty: "Easy-Medium",
+                        solution: 'div { border: 1px solid black; padding: 10px; margin: 20px; }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `border`, `padding`, and `margin` properties."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Sum of Array",
+                        description: "Write a function that calculates the sum of all elements in an array.",
+                        difficulty: "Easy-Medium",
+                        solution: 'function sumArray(arr) { return arr.reduce((a, b) => a + b, 0); }',
+                        codeTemplate: 'function sumArray(arr) {\n    // Your code here\n}',
+                        hint: "Use the `reduce` method to sum all elements in the array."
+                    }
+                ]
+            },
+            "Apprentice": {
+                "HTML": [
+                    {
+                        title: "HTML Form",
+                        description: "Create a form with a text input and a submit button.",
+                        difficulty: "Medium",
+                        solution: '<form><input type="text" name="username"><input type="submit" value="Submit"></form>',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use the `<form>`, `<input>`, and `<button>` tags."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Flexbox",
+                        description: "Use flexbox to center a div horizontally and vertically.",
+                        difficulty: "Medium",
+                        solution: 'body { display: flex; justify-content: center; align-items: center; height: 100vh; }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `display: flex`, `justify-content`, and `align-items`."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Reverse String",
+                        description: "Write a function that reverses a string.",
+                        difficulty: "Medium",
+                        solution: 'function reverseString(str) { return str.split("").reverse().join(""); }',
+                        codeTemplate: 'function reverseString(str) {\n    // Your code here\n}',
+                        hint: "Convert the string to an array, reverse it, and then join it back into a string."
+                    }
+                ]
+            },
+            "Junior": {
+                "HTML": [
+                    {
+                        title: "HTML Table",
+                        description: "Create a table with 2 rows and 2 columns.",
+                        difficulty: "Medium-Hard",
+                        solution: '<table><tr><td>Row 1, Col 1</td><td>Row 1, Col 2</td></tr><tr><td>Row 2, Col 1</td><td>Row 2, Col 2</td></tr></table>',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use the `<table>`, `<tr>`, and `<td>` tags."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Grid",
+                        description: "Use CSS grid to create a 2x2 grid layout.",
+                        difficulty: "Medium-Hard",
+                        solution: '.grid { display: grid; grid-template-columns: 1fr 1fr; }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `display: grid` and `grid-template-columns`."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "FizzBuzz",
+                        description: "Write a function that prints numbers from 1 to 100. For multiples of 3, print 'Fizz'; for multiples of 5, print 'Buzz'; for multiples of both, print 'FizzBuzz'.",
+                        difficulty: "Medium-Hard",
+                        solution: 'function fizzBuzz() { for (let i = 1; i <= 100; i++) { if (i % 15 === 0) console.log("FizzBuzz"); else if (i % 3 === 0) console.log("Fizz"); else if (i % 5 === 0) console.log("Buzz"); else console.log(i); } }',
+                        codeTemplate: 'function fizzBuzz() {\n    // Your code here\n}',
+                        hint: "Use a `for` loop and check divisibility using the modulus operator `%`."
+                    }
+                ]
+            },
+            "Coder": {
+                "HTML": [
+                    {
+                        title: "HTML Semantic Tags",
+                        description: "Create a page using semantic HTML5 tags like `<header>`, `<main>`, and `<footer>`.",
+                        difficulty: "Hard",
+                        solution: '<header>Header</header><main>Main Content</main><footer>Footer</footer>',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use semantic tags like `<header>`, `<main>`, and `<footer>`."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Animations",
+                        description: "Create a CSS animation that moves a div from left to right.",
+                        difficulty: "Hard",
+                        solution: '@keyframes move { from { left: 0; } to { left: 200px; } } div { animation: move 2s; position: relative; }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `@keyframes` and the `animation` property."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Factorial",
+                        description: "Write a function that calculates the factorial of a number.",
+                        difficulty: "Hard",
+                        solution: 'function factorial(n) { if (n === 0) return 1; return n * factorial(n - 1); }',
+                        codeTemplate: 'function factorial(n) {\n    // Your code here\n}',
+                        hint: "Use recursion to calculate the factorial."
+                    }
+                ]
+            },
+            "Pro": {
+                "HTML": [
+                    {
+                        title: "HTML Accessibility",
+                        description: "Create an accessible form with labels and ARIA attributes.",
+                        difficulty: "Hard",
+                        solution: '<form><label for="name">Name:</label><input type="text" id="name" aria-required="true"></form>',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use `<label>` and ARIA attributes like `aria-required`."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Variables",
+                        description: "Use CSS variables to style a page.",
+                        difficulty: "Hard",
+                        solution: ':root { --primary-color: blue; } body { color: var(--primary-color); }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `:root` and `var()` to define and use CSS variables."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Fibonacci Sequence",
+                        description: "Write a function that generates the first `n` numbers in the Fibonacci sequence.",
+                        difficulty: "Hard",
+                        solution: 'function fibonacci(n) { let a = 0, b = 1, result = []; for (let i = 0; i < n; i++) { result.push(a); [a, b] = [b, a + b]; } return result; }',
+                        codeTemplate: 'function fibonacci(n) {\n    // Your code here\n}',
+                        hint: "Use a loop to generate the sequence, and store each number in an array."
+                    }
+                ]
+            },
+            "Master": {
+                "HTML": [
+                    {
+                        title: "HTML Canvas",
+                        description: "Draw a red rectangle on an HTML canvas.",
+                        difficulty: "Very Hard",
+                        solution: '<canvas id="myCanvas" width="200" height="100"></canvas>',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use the `<canvas>` tag and the `getContext` method."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Custom Properties",
+                        description: "Use CSS custom properties to create a theme system.",
+                        difficulty: "Very Hard",
+                        solution: ':root { --theme-color: blue; } body { color: var(--theme-color); }',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `:root` and `var()` to define and use custom properties."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Binary Search",
+                        description: "Write a function that performs binary search on a sorted array.",
+                        difficulty: "Very Hard",
+                        solution: 'function binarySearch(arr, target) { let left = 0, right = arr.length - 1; while (left <= right) { const mid = Math.floor((left + right) / 2); if (arr[mid] === target) return mid; if (arr[mid] < target) left = mid + 1; else right = mid - 1; } return -1; }',
+                        codeTemplate: 'function binarySearch(arr, target) {\n    // Your code here\n}',
+                        hint: "Use a `while` loop to repeatedly divide the search interval in half."
+                    }
+                ]
+            },
+            "Grandmaster": {
+                "HTML": [
+                    {
+                        title: "HTML Web Components",
+                        description: "Create a custom web component.",
+                        difficulty: "Extreme",
+                        solution: 'class MyComponent extends HTMLElement { connectedCallback() { this.innerHTML = "<p>Hello, World!</p>"; } } customElements.define("my-component", MyComponent);',
+                        codeTemplate: '<!-- Your code here -->',
+                        hint: "Use `customElements.define` to create a custom element."
+                    }
+                ],
+                "CSS": [
+                    {
+                        title: "CSS Houdini",
+                        description: "Use CSS Houdini to create a custom paint worklet.",
+                        difficulty: "Extreme",
+                        solution: 'CSS.paintWorklet.addModule("my-paint.js");',
+                        codeTemplate: '/* Your code here */',
+                        hint: "Use `CSS.paintWorklet.addModule` to register a paint worklet."
+                    }
+                ],
+                "JavaScript": [
+                    {
+                        title: "Merge Sort",
+                        description: "Write a function that sorts an array using the merge sort algorithm.",
+                        difficulty: "Extreme",
+                        solution: 'function mergeSort(arr) { if (arr.length <= 1) return arr; const mid = Math.floor(arr.length / 2); const left = mergeSort(arr.slice(0, mid)); const right = mergeSort(arr.slice(mid)); return merge(left, right); } function merge(left, right) { let result = [], i = 0, j = 0; while (i < left.length && j < right.length) { if (left[i] < right[j]) result.push(left[i++]); else result.push(right[j++]); } return result.concat(left.slice(i)).concat(right.slice(j)); }',
+                        codeTemplate: 'function mergeSort(arr) {\n    // Your code here\n}',
+                        hint: "Divide the array into two halves, sort each half, and then merge them back together."
+                    }
+                ]
+            }
         };
 
         // Current challenge index and user data
@@ -783,7 +973,7 @@
                 loadChallenge();
             } else {
                 alert("No user logged in. Redirecting to login page.");
-                window.location.href = "login.html";
+                window.location.href = "index2.html";
             }
 
             // Floating code particles
@@ -860,14 +1050,30 @@
 
         // Load a challenge based on current tier and index
         function loadChallenge() {
-            const tierChallenges = challenges[currentTier];
+            const selectedLanguage = localStorage.getItem("selectedLanguage");
+            const selectedTier = localStorage.getItem("selectedTier");
+
+            console.log("Selected Language:", selectedLanguage);
+            console.log("Selected Tier:", selectedTier);
+
+            if (!selectedLanguage || !selectedTier) {
+                challengeTitleElement.textContent = "No Challenge Selected";
+                challengeDescriptionElement.textContent = "Please select a language and tier from the home page.";
+                codeEditorElement.textContent = "// No challenge selected";
+                return;
+            }
+
+            const tierChallenges = challenges[selectedTier]?.[selectedLanguage];
+
             if (!tierChallenges || currentChallengeIndex >= tierChallenges.length) {
                 challengeTitleElement.textContent = "No More Challenges";
-                challengeDescriptionElement.textContent = "You've completed all challenges for this tier!";
+                challengeDescriptionElement.textContent = "You've completed all challenges for this tier and language!";
                 codeEditorElement.textContent = "// Great job!";
                 return;
             }
+
             const challenge = tierChallenges[currentChallengeIndex];
+
             challengeTitleElement.textContent = challenge.title;
             challengeDescriptionElement.textContent = challenge.description;
             codeEditorElement.textContent = challenge.codeTemplate;
@@ -886,25 +1092,23 @@
                 challengeDifficultyElement.classList.add("difficulty-hard");
             }
 
-          
             let timeLimit = 0;
             for (const tier in rankingSystem) {
                 for (const [rank, details] of Object.entries(rankingSystem[tier])) {
-                    if (rank === currentTier) {
+                    if (rank === selectedTier) {
                         timeLimit = details.time_limit;
                         break;
                     }
                 }
             }
+
             timeLeft = timeLimit;
             updateTimerDisplay();
             startTimer(timeLimit);
 
-      
             Prism.highlightElement(codeEditorElement);
         }
 
-      
         function startTimer(duration) {
             clearInterval(timer);
             timer = setInterval(function() {
@@ -921,56 +1125,77 @@
             }, 1000);
         }
 
-
         function updateTimerDisplay() {
             const minutes = Math.floor(timeLeft / 60);
             const seconds = timeLeft % 60;
             challengeTimerElement.textContent = `Time: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }
 
-       
         function runCode() {
-            const tierChallenges = challenges[currentTier];
+            const selectedLanguage = localStorage.getItem("selectedLanguage");
+            const selectedTier = localStorage.getItem("selectedTier");
+            const tierChallenges = challenges[selectedTier]?.[selectedLanguage];
+
             if (!tierChallenges || currentChallengeIndex >= tierChallenges.length) return;
+
             const challenge = tierChallenges[currentChallengeIndex];
             const userCode = codeEditorElement.textContent.trim();
+
             try {
-               
                 const originalConsoleLog = console.log;
                 let output = "";
                 console.log = function(...args) {
                     output += args.join(" ") + "\n";
                 };
-               
-                new Function(userCode)();
-           
+
+                if (selectedLanguage === "HTML") {
+                    outputElement.innerHTML = userCode;
+                } else {
+                    new Function(userCode)();
+                }
+
                 console.log = originalConsoleLog;
-              
-                outputElement.textContent = output || "No output";
-                outputElement.style.display = "block";
+
+                if (selectedLanguage === "HTML") {
+                    outputElement.style.display = "block";
+                } else {
+                    outputElement.textContent = output || "No output";
+                    outputElement.style.display = "block";
+                }
             } catch (e) {
                 outputElement.textContent = "Error: " + e.message;
                 outputElement.style.display = "block";
             }
         }
 
-      
         function submitChallenge() {
             clearInterval(timer);
-            const tierChallenges = challenges[currentTier];
+            const selectedLanguage = localStorage.getItem("selectedLanguage");
+            const selectedTier = localStorage.getItem("selectedTier");
+            const tierChallenges = challenges[selectedTier]?.[selectedLanguage];
+
             if (!tierChallenges || currentChallengeIndex >= tierChallenges.length) return;
+
             const challenge = tierChallenges[currentChallengeIndex];
             const userCode = codeEditorElement.textContent.trim();
 
-            // Simple comparison for demo purposes
-            if (userCode.replace(/\s+/g, '') === challenge.solution.replace(/\s+/g, '')) {
+            let isCorrect = false;
+
+            if (selectedLanguage === "HTML") {
+                const userCodeNormalized = userCode.replace(/\s+/g, '');
+                const solutionNormalized = challenge.solution.replace(/\s+/g, '');
+                isCorrect = userCodeNormalized.includes(solutionNormalized.replace(/<[^>]*>/g, ''));
+            } else {
+                isCorrect = userCode.replace(/\s+/g, '') === challenge.solution.replace(/\s+/g, '');
+            }
+
+            if (isCorrect) {
                 showFeedback("Correct! Well done!", "success");
 
-               
                 let expReward = 0;
                 for (const tier in rankingSystem) {
                     for (const [rank, details] of Object.entries(rankingSystem[tier])) {
-                        if (rank === currentTier) {
+                        if (rank === selectedTier) {
                             expReward = details.exp_per_challenge;
                             break;
                         }
@@ -987,7 +1212,6 @@
 
                 updateUserInfo();
 
-                
                 currentChallengeIndex++;
                 loadChallenge();
             } else {
@@ -996,13 +1220,11 @@
             }
         }
 
-        
         function goBack() {
             clearInterval(timer);
             window.location.href = "index2.html";
         }
 
-      
         function showFeedback(message, type) {
             challengeFeedbackElement.textContent = message;
             challengeFeedbackElement.className = `challenge-feedback feedback-${type}`;
@@ -1011,6 +1233,11 @@
                 challengeFeedbackElement.style.display = "none";
             }, 3000);
         }
+
+        // Show hint when clicking on the hint container
+        hintContainerElement.addEventListener('click', function() {
+            this.style.display = (this.style.display === 'none') ? 'block' : 'none';
+        });
     </script>
 </body>
 </html>
